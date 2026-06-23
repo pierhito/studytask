@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyTask — Organizador de Tareas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <p class="etiqueta">Mi planificación académica</p>
+      <h1>StudyTask</h1>
+      <p>Organiza tus tareas por ramo, fecha y prioridad.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel formulario-panel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Registrar tarea</h2>
+      <p class="texto-ayuda">Completa los datos para guardar una tarea y hacer seguimiento de tus pendientes.</p>
+
+      <div id="mensaje-global" class="mensaje-global oculto" role="status"></div>
+
+      <form id="form-tarea" novalidate>
+        <input type="hidden" id="tarea-id">
+
+        <div class="grupo-campo" id="grupo-titulo">
+          <label for="titulo">Nombre de la tarea *</label>
+          <input type="text" id="titulo" placeholder="Ej: preparar prueba o terminar actividad">
+          <span class="feedback" id="error-titulo"></span>
+        </div>
+
+        <div class="grupo-campo" id="grupo-asignatura">
+          <label for="asignatura">Asignatura *</label>
+          <select id="asignatura">
+            <option value="">Selecciona una asignatura</option>
+            <option value="Programación Web">Programación Web</option>
+            <option value="Programación .NET">Programación .NET</option>
+            <option value="Diseño de Bases de Datos">Diseño de Bases de Datos</option>
+            <option value="GNU/Linux">GNU/Linux</option>
+            <option value="Patrones de Diseño">Patrones de Diseño</option>
+            <option value="Integración de Competencias">Integración de Competencias</option>
+          </select>
+          <span class="feedback" id="error-asignatura"></span>
+        </div>
+
+        <div class="fila-doble">
+          <div class="grupo-campo" id="grupo-fecha">
+            <label for="fecha">Fecha límite *</label>
+            <input type="date" id="fecha">
+            <span class="feedback" id="error-fecha"></span>
+          </div>
+
+          <div class="grupo-campo" id="grupo-prioridad">
+            <label for="prioridad">Prioridad *</label>
+            <select id="prioridad">
+              <option value="">Selecciona prioridad</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+            <span class="feedback" id="error-prioridad"></span>
+          </div>
+        </div>
+
+        <div class="grupo-campo" id="grupo-descripcion">
+          <label for="descripcion">Descripción *</label>
+          <textarea id="descripcion" rows="4" placeholder="Ej: repasar los ejercicios vistos en clase"></textarea>
+          <span class="contador" id="contador-descripcion">0 caracteres</span>
+          <span class="feedback" id="error-descripcion"></span>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" id="btn-guardar">Guardar tarea</button>
+          <button type="button" id="btn-cancelar" class="btn-secundario oculto">Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel listado-panel" aria-labelledby="titulo-listado">
+      <div class="cabecera-listado">
+        <div>
+          <h2 id="titulo-listado">Mis tareas</h2>
+          <p id="resumen-tareas">No hay tareas registradas.</p>
+        </div>
+        <div class="filtros">
+          <label for="filtro-prioridad">Filtrar</label>
+          <select id="filtro-prioridad">
+            <option value="Todas">Todas</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lista-tareas" class="lista-tareas"></div>
+      <div id="estado-vacio" class="estado-vacio">
+        <h3>Aún no tienes tareas</h3>
+        <p>Registra una tarea para verla en este listado.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>StudyTask — Organizador simple para tareas académicas.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
